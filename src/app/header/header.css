@@ -1,0 +1,318 @@
+/* FONT IMPORTS */
+@font-face {
+  font-family: 'Saira Condensed';
+  src: url('/assets/fonts/Saira_Condensed/SairaCondensed-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Saira Condensed';
+  src: url('/assets/fonts/Saira_Condensed/SairaCondensed-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* --- MAIN NAVBAR BASE --- */
+#navbar {
+  display: flex;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1.5rem 2rem;
+  width: 100%;
+  height: 120px;
+  background: #ffffff; /* Solid white at top */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid #f0f0f0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- LOGO --- */
+#nav-logo {
+  position: absolute;
+  left: 7.5rem;
+  transition: all 0.4s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#nav-logo img {
+  height: 80px;
+  display: block;
+  transition: height 0.4s ease;
+}
+
+/* --- LINKS CONTAINER --- */
+.nav-links-container {
+  position: relative;
+  margin: 0 auto; 
+  display: inline-flex;
+  gap: 5px;
+  padding: 5px;
+  background: rgba(51, 51, 51, 0.06); 
+  border-radius: 50px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  z-index: 1;
+  transition: all 0.4s ease;
+  min-width: max-content;
+}
+
+.nav-links-container a {
+  position: relative;
+  z-index: 2;
+  font-family: 'Saira Condensed', sans-serif;
+  text-decoration: none;
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 20px;
+  font-weight: 300;
+  padding: 10px 22px;
+  border-radius: 50px;
+  transition: color 0.3s ease;
+  letter-spacing: 0.03em;
+  background: transparent !important;
+}
+
+.nav-links-container a.active {
+  color: #000000;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.nav-links-container a:hover:not(.active) {
+  color: #000;
+}
+
+/* --- SLIDING PILL & SHINE --- */
+.nav-slider {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  background: rgba(51, 51, 51, 0.06); 
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 50px;
+  z-index: 1;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nav-slider::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transform: skewX(-25deg);
+}
+
+.nav-slider.shining::after {
+  animation: glintSweep 0.6s ease-in-out;
+}
+
+@keyframes glintSweep {
+  0% { left: -150%; }
+  100% { left: 150%; }
+}
+
+/* --- SCROLLED STATE (GLASSY FLOATING BUBBLES) --- */
+#navbar.scrolled {
+  background: transparent; 
+  box-shadow: none;
+  border-bottom: none;
+  height: 100px;
+}
+
+#navbar.scrolled #nav-logo {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 10px 20px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  left: 5rem;
+}
+
+#navbar.scrolled #nav-logo img {
+  height: 50px;
+}
+
+#navbar.scrolled .nav-links-container {
+  background: rgba(255, 255, 255, 0.4) !important;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+  #navbar {
+    flex-direction: column;
+    height: auto;
+    padding: 0.8rem 1rem;
+    gap: 10px;
+  }
+
+  #nav-logo {
+    position: static;
+    margin: 0 auto;
+  }
+
+  #nav-logo img {
+    height: 45px;
+  }
+
+  .nav-links-container {
+    max-width: 95%;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .nav-links-container::-webkit-scrollbar { display: none; }
+
+  .nav-links-container a {
+    font-size: 14px;
+    padding: 6px 12px;
+  }
+
+  /* Reset glassy effect for mobile scroll to keep it simple */
+  #navbar.scrolled #nav-logo {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+}
+
+/* --- LOGO HOVER ANIMATION --- */
+#nav-logo a {
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px; /* Optional: keeps the shimmer contained if logo is square */
+}
+
+#nav-logo:hover a {
+  transform: scale(1.08) translateY(-2px); /* Slight lift and grow */
+}
+
+/* THE LOGO SHIMMER EFFECT */
+#nav-logo a::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: none;
+}
+
+#nav-logo:hover a::after {
+  left: 150%;
+  transition: all 0.6s ease-in-out;
+}
+
+/* Ensure the image itself stays crisp */
+#nav-logo img {
+  backface-visibility: hidden;
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+  #navbar {
+    flex-direction: column;
+    height: auto !important; 
+    padding: 15px 10px;
+    background: #ffffff;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Push the content down so the fixed header doesn't cover the Hero */
+  #hero-section {
+    padding-top: 180px !important; 
+  }
+
+  #nav-logo {
+    position: relative !important;
+    left: auto !important;
+    margin-bottom: 12px;
+  }
+
+  #nav-logo img {
+    height: 40px !important;
+  }
+
+  .nav-links-container {
+    width: auto;
+    max-width: 95%;
+    display: inline-flex; /* Crucial for the sliding pill calculations */
+    justify-content: center;
+    gap: 2px;
+    padding: 4px;
+    background: rgba(51, 51, 51, 0.06);
+    border-radius: 50px;
+  }
+
+  .nav-links-container a {
+    font-size: 13px;
+    padding: 8px 14px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Fix for the slider on mobile */
+  .nav-slider {
+    top: 4px;
+    bottom: 4px;
+    /* transition is inherited from desktop, but ensure it's smooth */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Scrolled state for mobile */
+  #navbar.scrolled {
+    background: transparent;
+    padding-top: 10px;
+  }
+
+  #navbar.scrolled #nav-logo {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 6px 15px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  #navbar.scrolled .nav-links-container {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+/* --- ADD THIS: Tablet Adjustment --- */
+@media (min-width: 769px) and (max-width: 1100px) {
+  #nav-logo {
+    left: 2rem;
+  }
+}

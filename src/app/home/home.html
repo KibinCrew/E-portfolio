@@ -1,0 +1,160 @@
+<div id="starry-background" (mousemove)="onMouseMove($event)">
+  <div #star1 class="star-container">
+    <div class="star-shine"></div>
+  </div>
+  <div #star2 class="star-container">
+    <div class="star-shine"></div>
+  </div>
+  <div #star3 class="star-container">
+    <div class="star-shine"></div>
+  </div>
+  
+  <div class="slanted-overlay"></div>
+
+  <section id="hero-section">
+    <div class="hero-content">
+      <h1 id="hero-head">
+        <div class="rotation-container">
+          <div class="rotating-items">
+            <span>FRONT END<br>DEVELOPER</span>
+            <span>UI/UX<br>FOCUSED</span>
+            <span>MINIMALISTIC<br>DESIGNER</span>
+            <span>FRONT END<br>DEVELOPER</span>
+          </div>
+        </div>
+      </h1>
+
+      <div class="hero-subtext">
+        <h3>Hello, I am Kevin!</h3>
+        <p>"Change will never come about if you don't make it happen" - Lelouch Lamperouge</p>
+      </div>
+      
+      <div class="resume-btn-container">
+        <a href="assets/Kevin_Galang_Resume.pdf" 
+          id="resume-button" 
+          download="Kevin_Galang_Resume.pdf">
+          <span>DOWNLOAD MY RESUME</span>
+          <img src="assets/images/document-white.png" alt="icon">
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-image-container">
+      <div class="id-card-wrapper">
+        <div class="id-card">
+          <div class="id-shine"></div>
+          <div class="id-inner">
+            <div class="id-header">
+              <div class="id-chip"></div>
+              <span class="id-serial">№ 001-KG-2026</span>
+            </div>
+            <div class="id-photo-slot">
+              <img src="assets/images/me.png" class="body-img" alt="Kevin">
+            </div>
+            <div class="id-details">
+              <div class="id-info">
+                <span class="id-label">NAME</span>
+                <span class="id-value">KEVIN GALANG</span>
+              </div>
+              <div class="id-info">
+                <span class="id-label">POSITION</span>
+                <span class="id-value">UI/UX DEVELOPER</span>
+              </div>
+              <div class="id-barcode">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="main-content">
+  <div class="cards reveal stagger-1">
+      <div id="card-img">
+        <img src="assets/images/meCard.jpg" alt="Kevin Galang">
+        <div class="image-overlay"></div>
+      </div>  
+    <h1 class="card-head">ABOUT ME</h1>
+    <p class="card-content">I bridge the gap between design and technology, ensuring every pixel serves a purpose.</p>
+    <div class="card-button-wrapper">
+      <a routerLink="/about" class="card-button">Learn More</a>
+    </div>
+  </div>
+
+  <div class="cards reveal stagger-2">
+    <div id="card-img">
+      <img src="assets/images/worktg.jpeg" alt="Kevin Galang">
+      <div class="image-overlay"></div>
+    </div>
+    <h1 class="card-head">LET'S WORK TOGETHER</h1>
+    <p class="card-content">Currently available for freelance projects and full-time opportunities. Let's build something great.</p>
+    <div class="card-button-wrapper">
+      <a routerLink="/contact" class="card-button">Contact Me</a>
+    </div>
+  </div>
+</div>
+
+<div class="project-section">
+  <h2 class="project-main-heading reveal">FEATURED PROJECTS</h2>
+  <div class="project-grid">
+    <div class="project-card reveal stagger-1">
+      <div class="project-shutter">
+        <h1 class="shutter-title">LA HERMOSA</h1>
+      </div>
+      <div class="project-detail-content">
+        <div class="project-image-box">
+          <img src="assets/images/lahermosa.png" alt="La Hermosa Project">
+          <div class="project-img-overlay"></div>
+        </div>
+        <div class="project-text-area">
+          <h3 class="project-sub-head">Flower Shop Website</h3>
+          <p class="project-desc">A website where we showcase what the Flower Shop provides, people can inquire, look at prices, and look at our blogs.</p>
+          <div class="project-link-container">
+            <a href="https://lahermosa.shop/home" target="_blank" class="project-view-btn">View Website</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal stagger-2">
+      <div class="project-shutter">
+        <h1 class="shutter-title">LIBRARY MINDSET</h1>
+      </div>
+      <div class="project-detail-content">
+        <div class="project-image-box">
+          <img src="assets/images/libmind.png" alt="Project 2">
+          <div class="project-img-overlay"></div>
+        </div>
+        <div class="project-text-area">
+          <h3 class="project-sub-head">Blog Website</h3>
+          <p class="project-desc">A website where I recommend people Books and give them my insights in learnings from what I have read.</p>
+          <div class="project-link-container">
+            <a href="https://mindsetlibrary.wordpress.com/?_gl=1*1s94nv5*_gcl_au*MjEyODU3NzYwMy4xNzY4MjE2NjQ0" target="_blank" class="project-view-btn">View Blog</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal stagger-3">
+      <div class="project-shutter">
+        <h1 class="shutter-title">CAMPO NOBLE</h1>
+      </div>
+      <div class="project-detail-content">
+        <div class="project-image-box">
+          <img src="assets/images/campo.png" alt="Project 3">
+          <div class="project-img-overlay"></div>
+        </div>
+        <div class="project-text-area">
+          <h3 class="project-sub-head">Prototype / Mockup Project</h3>
+          <p class="project-desc">A mockup website project where we made a website for a Café which highlights our UI/UX Designing skills. This is also a working prototype on Figma.</p>
+          <div class="project-link-container">
+            <a href="https://www.figma.com/proto/hkAXdCKYQZHDzeRv2r3cUE/Group-campo-noble?node-id=9-173&starting-point-node-id=9%3A173&t=KV6U0CNvumFjAjko-1" target="_blank" class="project-view-btn">View Prototype</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

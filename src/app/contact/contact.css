@@ -1,0 +1,659 @@
+/* --- 1. LAYOUT & BACKGROUND --- */
+.contact-section {
+  background: #0e0e0e;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column; /* Changed to accommodate top header */
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 100px 0;
+}
+
+/* NEW HEADER STYLE TO MATCH ABOUT/PROJECTS */
+.section-header-container {
+  width: 90%;
+  max-width: 1000px;
+  margin-bottom: 40px;
+  z-index: 10;
+}
+
+.section-tag {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.3);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.contact-head {
+  font-family: 'Saira Condensed', sans-serif;
+  font-size: 80px; /* Scaled down from the 22vw background size */
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 0;
+}
+
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+}
+
+/* --- 2. MAIN CARD CONTAINER --- */
+.contact-section .card {
+  display: flex;
+  width: 90%;
+  max-width: 1000px;
+  height: 750px;
+  background: rgba(255, 255, 255, 0.01);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 40px;
+  z-index: 2;
+  overflow: visible;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+/* --- 3. SIDEBAR (STATIONARY) --- */
+.left-con {
+  flex: 0 0 185px;
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 45px;
+  padding: 40px 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  border-top-left-radius: 40px;
+  border-bottom-left-radius: 40px;
+  z-index: 20;
+  overflow: visible !important;
+}
+
+.icon-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  cursor: pointer;
+}
+
+.socials {
+  width: 32px;
+  height: auto;
+  opacity: 0.4;
+  filter: brightness(0) invert(1);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.social-info {
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #555;
+  margin-top: 8px;
+  transition: 0.3s;
+}
+
+.icon-wrapper:hover .socials {
+  opacity: 1;
+  transform: scale(1.1) translateY(-2px);
+}
+
+.icon-wrapper:hover .social-info {
+  color: #fff;
+  letter-spacing: 1.5px;
+}
+
+.card-front-head {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.card-hook {
+  font-family: 'Saira Condensed', sans-serif;
+  font-size: 75px;
+  font-weight: 900;
+  color: #ffffff; 
+  line-height: 1.1;
+  margin-bottom: 30px;
+}
+
+/* Brand Filters */
+.facebook:hover .socials  { filter: invert(39%) sepia(57%) saturate(2000%) hue-rotate(190deg); }
+.instagram:hover .socials { filter: invert(26%) sepia(89%) saturate(1500%) hue-rotate(320deg); }
+.github:hover .socials     { filter: invert(100%); }
+.linkedin:hover .socials   { filter: invert(31%) sepia(98%) saturate(1000%) hue-rotate(180deg); }
+.telegram:hover .socials   { filter: invert(45%) sepia(95%) saturate(1200%) hue-rotate(175deg); }
+.email:hover .socials      { filter: invert(18%) sepia(88%) saturate(4000%) hue-rotate(345deg); }
+
+/* --- 4. TOOLTIPS --- */
+.tooltip {
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%) translateY(5px);
+  background: #fff;
+  color: #000;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.icon-wrapper:hover .tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.github:hover .tooltip    { background: #333; color: #fff; }
+.facebook:hover .tooltip  { background: #1877F2; color: #fff; }
+.instagram:hover .tooltip { background: #E1306C; color: #fff; }
+.linkedin:hover .tooltip  { background: #0077B5; color: #fff; }
+
+/* --- 5. SLIDING STAGE LOGIC --- */
+.sliding-stage {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.form-container {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 80px;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s, visibility 0.8s;
+}
+
+.main-panel { left: 0; z-index: 5; visibility: visible; opacity: 1; }
+.card.active .main-panel { transform: translateX(100%); visibility: hidden; opacity: 0; }
+
+.alt-panel { left: 0; z-index: 1; visibility: hidden; opacity: 0; }
+.card.active .alt-panel { transform: translateX(100%); opacity: 1; z-index: 6; visibility: visible; }
+
+.default-text { transition: all 0.5s ease; opacity: 1; }
+.form-content { 
+  position: absolute; 
+  width: calc(100% - 160px); 
+  opacity: 0; 
+  pointer-events: none; 
+  transform: translateY(40px); 
+  filter: blur(4px); 
+  transition: all 0.6s ease; 
+}
+
+.card.active .default-text { opacity: 0; transform: translateY(-40px); filter: blur(8px); }
+.card.active .form-content { opacity: 1; pointer-events: all; transform: translateY(0); filter: blur(0); transition-delay: 0.35s; }
+
+/* --- 6. FLOATING LABELS & GLASS INPUTS --- */
+.input-group {
+  position: relative;
+  margin: 20px 0;
+}
+
+.input-group input, 
+.input-group textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 15px 10px;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  outline: none;
+  border-radius: 12px;
+  transition: 0.3s ease;
+}
+
+.input-group label {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  color: #555;
+  pointer-events: none;
+  transition: 0.3s ease;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.input-group textarea { 
+  height: 160px; 
+  resize: vertical; 
+}
+
+.input-group textarea ~ label { 
+  top: 25px; 
+}
+
+.input-group input:focus ~ label,
+.input-group input:valid ~ label,
+.input-group textarea:focus ~ label,
+.input-group textarea:valid ~ label {
+  top: -12px;
+  left: 5px;
+  font-size: 11px;
+  color: #fff;
+  background: #0e0e0e;
+  padding: 0 8px;
+}
+
+.input-group input:focus, 
+.input-group textarea:focus {
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* --- 7. BUTTONS --- */
+.proj-button {
+  display: block;
+  padding: 12px 0;
+  width: 60%;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-family: 'Saira Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.03);
+  margin: 20px auto;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+.proj-button:hover:not(:disabled) {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+
+.proj-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ghost {
+  background: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+  padding: 12px 40px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  font-family: 'Saira Condensed', sans-serif;
+  letter-spacing: 2px;
+  transition: 0.3s;
+}
+
+.ghost:hover { 
+  background: #fff; 
+  color: #0e0e0e; 
+}
+
+/* --- 8. TOGGLE SLIDER OVERLAY --- */
+.toggle-container {
+  position: absolute;
+  top: 0; left: 50%; width: 50%; height: 100%;
+  overflow: hidden;
+  transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 100;
+  border-radius: 150px 0 0 100px;
+  border-top-right-radius: 50px;
+  border-bottom-right-radius: 50px;
+}
+
+.card.active .toggle-container {
+  transform: translateX(-100%);
+  border-radius: 0 150px 100px 0;
+}
+
+.toggle {
+  background: #0e0e0e;
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+  height: 100%;
+  width: 200%;
+  position: relative;
+  left: -100%;
+  transition: 0.8s ease;
+}
+
+.card.active .toggle { transform: translateX(50%); }
+
+.toggle-panel {
+  position: absolute;
+  width: 50%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 40px;
+}
+
+.toggle-left { transform: translateX(-200%); }
+.card.active .toggle-left { transform: translateX(0); }
+.toggle-right { right: 0; }
+
+.toggle-title {
+  font-family: 'Saira Condensed', sans-serif;
+  color: #fff;
+  font-size: 28px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+/* --- 9. INLINE SUCCESS MESSAGE --- */
+.success-message-inline {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 80%; 
+  margin: 0 auto;
+}
+
+.success-message-inline.show {
+  max-height: 120px;
+  opacity: 1;
+  margin-top: 15px;
+}
+
+.inline-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.check-mark {
+  font-size: 20px;
+  color: #fff;
+  width: 35px;
+  height: 35px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.text-stack {
+  text-align: left;
+}
+
+.text-stack h3 {
+  font-family: 'Saira Condensed', sans-serif;
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: #fff;
+  margin: 0;
+}
+
+.text-stack p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  color: #888;
+  margin: 0;
+}
+
+/* --- 10. SUCCESS POPUP OVERLAY --- */
+.success-popup {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(14, 14, 14, 0.95);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  border-radius: 40px;
+}
+
+.success-popup.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.success-content {
+  text-align: center;
+  transform: translateY(20px);
+  transition: transform 0.4s ease;
+}
+
+.success-popup.show .success-content {
+  transform: translateY(0);
+}
+
+.check-icon {
+  width: 80px;
+  height: 80px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  color: #fff;
+  margin: 0 auto 20px;
+}
+
+.success-content h3 {
+  font-family: 'Saira Condensed', sans-serif;
+  font-size: 32px;
+  color: #fff;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.success-content p {
+  font-family: 'Poppins', sans-serif;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 30px;
+}
+
+/* --- SCROLL ANIMATIONS --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.contact-section .card.reveal {
+  transform: translateY(80px) scale(0.95);
+  transition: all 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* --- MEDIA QUERIES --- */
+
+/* --- REFINED RESPONSIVE FIXES --- */
+
+/* TABLET (Under 1024px) */
+@media screen and (max-width: 1024px) {
+  .contact-head { font-size: 6vw; }
+  .contact-section .card { height: 700px; width: 92%; }
+  .form-container { padding: 40px; }
+  .card-hook { font-size: 50px; }
+}
+
+@media screen and (max-width: 768px) {
+  /* 1. Adjust the Main Section */
+  .contact-section {
+    padding: 40px 10px;
+  }
+
+  /* 2. Stack the Card Vertically */
+  .contact-section .card {
+    flex-direction: column;
+    height: auto; 
+    min-height: auto; /* Let content dictate height */
+    width: 100%;
+    max-width: 480px;
+    border-radius: 25px;
+    overflow: hidden;
+  }
+
+  /* 3. Social Icons: Row at the Top */
+  .left-con {
+    flex: 0 0 auto;
+    flex-direction: row;
+    width: 100%;
+    padding: 20px 0;
+    gap: 20px;
+    justify-content: center;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 25px 25px 0 0;
+  }
+
+  .social-info, .tooltip {
+    display: none !important; /* Keep it clean */
+  }
+
+  .socials {
+    width: 26px;
+    opacity: 0.8;
+  }
+
+  /* 4. The Content Area: Remove Sliding Logic */
+  .sliding-stage {
+    display: block; /* Disable flex-slide */
+    width: 100%;
+  }
+
+  .form-container {
+    position: relative; /* No longer floating on top of each other */
+    width: 100% !important;
+    left: 0 !important;
+    padding: 30px 20px;
+    transform: none !important; /* Forced removal of sliding */
+    transition: opacity 0.4s ease;
+  }
+
+  /* Switch panels by simple show/hide instead of movement */
+  .main-panel { 
+    display: block; 
+  }
+  .card.active .main-panel { 
+    display: none; 
+  }
+
+  .alt-panel { 
+    display: none; 
+  }
+  .card.active .alt-panel { 
+    display: block; 
+    visibility: visible; 
+    opacity: 1; 
+  }
+
+  /* Text Scaling for Phones */
+  .card-hook {
+    font-size: 36px;
+    margin-bottom: 15px;
+  }
+
+  .form-content {
+    position: relative;
+    width: 100%;
+    opacity: 1; /* Always visible when parent panel is shown */
+    pointer-events: all;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  /* 5. The Toggle Area: Bottom Action Bar */
+  .toggle-container {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 30px 0;
+    left: 0 !important;
+    top: 0;
+    transform: none !important;
+    background: rgba(255, 255, 255, 0.02);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 0 0 25px 25px;
+  }
+
+  .toggle {
+    width: 100%;
+    left: 0;
+    background: transparent;
+  }
+  
+  .card.active .toggle { 
+    transform: none; 
+  }
+
+  .toggle-panel {
+    position: relative; /* Stack them */
+    width: 100%;
+    transform: none !important;
+    display: none;
+  }
+
+  /* Logic to show the correct toggle button */
+  .toggle-right { 
+    display: flex; /* Shown by default */
+  }
+  .card.active .toggle-right { 
+    display: none; 
+  }
+  
+  .card.active .toggle-left { 
+    display: flex; 
+  }
+
+  .toggle-title {
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+
+  .ghost {
+    width: 80%;
+    padding: 10px;
+  }
+}

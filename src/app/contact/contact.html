@@ -1,0 +1,141 @@
+<div class="contact-section">
+  <div class="section-header-container">
+    <p class="section-tag">03 // CONTACT</p>
+    <h1 class="contact-head">CONTACTS <span class="outline-text">| GET IN TOUCH</span></h1>
+  </div>
+
+  <div class="card" [class.active]="isAltForm">
+
+    <div class="success-popup" [class.show]="submitStatus === 'success'">
+      <div class="success-content">
+        <div class="check-icon">✓</div>
+        <h3>MESSAGE SENT</h3>
+        <p>I'll get back to you shortly, Kevin.</p>
+        <button class="ghost" (click)="closePopup()">CLOSE</button>
+      </div>
+    </div>
+
+    <div class="left-con">
+      <div class="icon-wrapper github">
+        <span class="tooltip">Github</span>
+        <a href="https://github.com/KibinCrew" target="_blank">
+          <img src="assets/images/github.png" alt="Github" class="socials">
+        </a>
+        <p class="social-info">KibinCrew</p>
+      </div>
+
+      <div class="icon-wrapper email">
+        <span class="tooltip">Email</span>
+        <img src="assets/images/email.png" alt="Email" class="socials">
+        <p class="social-info">mkevingalang@gmail.com</p>
+      </div>
+
+      <div class="icon-wrapper instagram">
+        <span class="tooltip">Instagram</span>
+        <a href="https://www.instagram.com/kibincrew" target="_blank">
+          <img src="assets/images/instagram.png" alt="Instagram" class="socials">
+        </a>
+        <p class="social-info">KibinCrew</p>
+      </div>
+
+      <div class="icon-wrapper facebook">
+        <span class="tooltip">Facebook</span>
+        <a href="https://www.facebook.com/kevin.galang.3762" target="_blank">
+          <img src="assets/images/facebook.png" alt="Facebook" class="socials">
+        </a>
+        <p class="social-info">Kevin Galang</p>
+      </div>
+
+      <div class="icon-wrapper linkedin">
+        <span class="tooltip">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/kevin-galang-25124232a/" target="_blank">
+          <img src="assets/images/linkedin.png" alt="LinkedIn" class="socials">
+        </a>
+        <p class="social-info">KibinCrew</p>
+      </div>
+
+      <div class="icon-wrapper phone">
+        <span class="tooltip">Phone</span>
+        <img src="assets/images/phone.png" alt="Phone" class="socials">
+        <p class="social-info">+63 977-490-9606</p>
+      </div>
+
+      <a href="assets/Kevin_Galang_Resume.pdf" download="Kevin_Galang_Resume.pdf" class="icon-wrapper resume">
+        <span class="tooltip">Download</span>
+        <img src="assets/images/document-white.png" alt="Resume" class="socials">
+        <p class="social-info">Resume</p>
+      </a>
+    </div>
+
+    <div class="sliding-stage">
+      
+      <div class="form-container main-panel">
+        <div class="default-text">
+          <h2 class="card-front-head">Interested in Working with me?</h2>
+          <h1 class="card-hook">LET'S MAKE THAT IDEA A REALITY</h1>
+        </div>
+
+        <div class="form-content">
+          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="actual-form">
+            <div class="input-group">
+              <input type="text" formControlName="user_name" required>
+              <label>FULL NAME</label>
+            </div>
+            <div class="input-group">
+              <input type="email" formControlName="user_email" required>
+              <label>EMAIL ADDRESS</label>
+            </div>
+            <div class="input-group">
+              <textarea formControlName="message" required></textarea>
+              <label>TELL ME ABOUT YOUR PROJECT</label>
+            </div>
+            <button type="submit" class="proj-button" [disabled]="contactForm.invalid || isSubmitting">
+              {{ isSubmitting ? 'SENDING...' : 'INITIATE REQUEST' }}
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="form-container alt-panel">
+        <div class="default-text">
+          <h2 class="card-front-head">Have a question?</h2>
+          <h1 class="card-hook">SAY HELLO OR ASK ANYTHING</h1>
+        </div>
+
+        <div class="form-content">
+          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="actual-form">
+            <div class="input-group">
+              <input type="text" formControlName="user_name" required>
+              <label>FULL NAME</label>
+            </div>
+            <div class="input-group">
+              <input type="email" formControlName="user_email" required>
+              <label>EMAIL ADDRESS</label>
+            </div>
+            <div class="input-group">
+              <textarea formControlName="message" required></textarea>
+              <label>YOUR MESSAGE</label>
+            </div>
+            <button type="submit" class="proj-button" [disabled]="contactForm.invalid || isSubmitting">
+              {{ isSubmitting ? 'SENDING...' : 'SEND MESSAGE' }}
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="toggle-container">
+        <div class="toggle">
+          <div class="toggle-panel toggle-left">
+            <h2 class="toggle-title">BACK TO PROJECT?</h2>
+            <button class="ghost" (click)="toggleForm(false)">BACK</button>
+          </div>
+          <div class="toggle-panel toggle-right">
+            <h2 class="toggle-title">READY TO TALK?</h2>
+            <button class="ghost" (click)="toggleForm(true)">SHOW FORM</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
