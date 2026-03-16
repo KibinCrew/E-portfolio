@@ -1,31 +1,27 @@
 import { Component, AfterViewInit, OnDestroy, NgZone, ElementRef, ViewChild, HostListener } from '@angular/core';
 import { Router, NavigationEnd, RouterLink, RouterLinkActive } from "@angular/router";
+import { CommonModule } from '@angular/common'; // Required for *ngIf and class bindings
 import { filter } from 'rxjs/operators';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, CommonModule],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
 export class Header implements AfterViewInit, OnDestroy {
   isScrolled = false;
+  isMenuOpen = false; // State for the Hamburger Menu
 
-  @HostListener('window:scroll', [])
-  onWindowScroll() {
-    this.isScrolled = window.scrollY > 20;
-  }
-  
-  @ViewChild('navContainer') navContainer!: ElementRef; // Reference to your .nav-links-container
+  @ViewChild('navContainer') navContainer!: ElementRef;
 
   sliderWidth = 0;
   sliderLeft = 0;
   isShining = false;
-  private observer: MutationObserver | null = null; // Watches for class changes
+  private observer: MutationObserver | null = null;
 
   constructor(private router: Router, private zone: NgZone) {
-    // Listen for route changes as a backup trigger
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe(() => {
@@ -33,11 +29,23 @@ export class Header implements AfterViewInit, OnDestroy {
     });
   }
 
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    this.isScrolled = window.scrollY > 20;
+  }
+
+  @HostListener('window:resize')
+  onResize() {
+    // If window is resized to desktop width, close the mobile menu
+    if (window.innerWidth > 768 && this.isMenuOpen) {
+      this.closeMenu();
+    }
+    this.resetSlider();
+  }
+
   ngAfterViewInit() {
-    // 1. Initial sync
     this.syncPill();
 
-    // 2. The Secret Sauce: Watch for the '.active' class moving
     this.observer = new MutationObserver(() => {
       this.zone.run(() => this.resetSlider());
     });
@@ -46,23 +54,41 @@ export class Header implements AfterViewInit, OnDestroy {
       this.observer.observe(this.navContainer.nativeElement, {
         attributes: true,
         subtree: true,
-        attributeFilter: ['class'] // Only trigger when a class changes
+        attributeFilter: ['class']
       });
     }
   }
 
   ngOnDestroy() {
-    if (this.observer) this.observer.disconnect(); // Cleanup
+    if (this.observer) this.observer.disconnect();
+    // Ensure scroll is re-enabled if component is destroyed while menu is open
+    document.body.style.overflow = 'auto';
   }
 
+  /* --- HAMBURGER MENU LOGIC --- */
+
+  toggleMenu() {
+    this.isMenuOpen = !this.isMenuOpen;
+    // Prevent background scrolling when menu is open
+    document.body.style.overflow = this.isMenuOpen ? 'hidden' : 'auto';
+  }
+
+  closeMenu() {
+    this.isMenuOpen = false;
+    document.body.style.overflow = 'auto';
+  }
+
+  /* --- SLIDER PILL LOGIC --- */
+
   updateSlider(element: HTMLElement) {
-    if (!element) return;
+    if (!element || window.innerWidth <= 768) return; // Don't calculate slider on mobile
     this.sliderWidth = element.offsetWidth;
     this.sliderLeft = element.offsetLeft;
   }
 
   resetSlider() {
-    // Search only within the header's nav container
+    if (window.innerWidth <= 768) return; // Skip for mobile
+    
     const activeElement = this.navContainer.nativeElement.querySelector('a.active') as HTMLElement;
     if (activeElement) {
       this.updateSlider(activeElement);
@@ -73,16 +99,11 @@ export class Header implements AfterViewInit, OnDestroy {
     setTimeout(() => {
       this.resetSlider();
       this.triggerShine();
-    }, 100); // Small buffer for Angular's router logic
+    }, 100);
   }
 
   triggerShine() {
     this.isShining = true;
     setTimeout(() => this.isShining = false, 600);
-  }
-
-  @HostListener('window:resize')
-  onResize() {
-    this.resetSlider();
   }
 }

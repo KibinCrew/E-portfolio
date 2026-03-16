@@ -518,21 +518,40 @@
   .card-hook { font-size: 50px; }
 }
 
+/* MOBILE QUERY */
 @media screen and (max-width: 768px) {
-  /* 1. Adjust the Main Section */
+  /* 1. Adjust the Main Section & Spacing */
   .contact-section {
-    padding: 40px 10px;
+    padding: 60px 15px; /* Reduced top padding to move everything up */
+    justify-content: flex-start; /* Align content to top */
+  }
+
+  /* Moves Header closer to the form */
+  .section-header-container {
+    width: 100%;
+    margin-bottom: 20px; 
+    text-align: left;
+    padding: 0 10px;
+  }
+
+  .contact-head {
+    font-size: 42px; /* Adjusted for mobile readability */
+  }
+
+  .section-tag {
+    font-size: 10px;
+    margin-bottom: 5px;
   }
 
   /* 2. Stack the Card Vertically */
   .contact-section .card {
     flex-direction: column;
     height: auto; 
-    min-height: auto; /* Let content dictate height */
     width: 100%;
     max-width: 480px;
     border-radius: 25px;
     overflow: hidden;
+    background: rgba(255, 255, 255, 0.03);
   }
 
   /* 3. Social Icons: Row at the Top */
@@ -541,7 +560,7 @@
     flex-direction: row;
     width: 100%;
     padding: 20px 0;
-    gap: 20px;
+    gap: 15px;
     justify-content: center;
     border-right: none;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
@@ -549,111 +568,76 @@
   }
 
   .social-info, .tooltip {
-    display: none !important; /* Keep it clean */
+    display: none !important; 
   }
 
   .socials {
-    width: 26px;
+    width: 24px;
     opacity: 0.8;
   }
 
   /* 4. The Content Area: Remove Sliding Logic */
   .sliding-stage {
-    display: block; /* Disable flex-slide */
+    display: block; 
     width: 100%;
   }
 
   .form-container {
-    position: relative; /* No longer floating on top of each other */
+    position: relative; 
     width: 100% !important;
     left: 0 !important;
     padding: 30px 20px;
-    transform: none !important; /* Forced removal of sliding */
-    transition: opacity 0.4s ease;
+    transform: none !important; 
+    transition: none;
   }
 
-  /* Switch panels by simple show/hide instead of movement */
+  /* Ensure only the main panel shows on mobile */
   .main-panel { 
-    display: block; 
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
   }
-  .card.active .main-panel { 
-    display: none; 
-  }
-
+  
   .alt-panel { 
-    display: none; 
-  }
-  .card.active .alt-panel { 
-    display: block; 
-    visibility: visible; 
-    opacity: 1; 
+    display: none !important; 
   }
 
-  /* Text Scaling for Phones */
   .card-hook {
-    font-size: 36px;
-    margin-bottom: 15px;
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+
+  .card-front-head {
+    font-size: 12px;
   }
 
   .form-content {
     position: relative;
     width: 100%;
-    opacity: 1; /* Always visible when parent panel is shown */
+    opacity: 1 !important;
     pointer-events: all;
     transform: none !important;
     filter: none !important;
   }
 
-  /* 5. The Toggle Area: Bottom Action Bar */
+  /* 5. REMOVE TOGGLE SECTION (Ready to talk / Show form) */
   .toggle-container {
-    position: relative;
-    width: 100%;
-    height: auto;
-    padding: 30px 0;
-    left: 0 !important;
-    top: 0;
-    transform: none !important;
-    background: rgba(255, 255, 255, 0.02);
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 0 0 25px 25px;
+    display: none !important;
   }
 
-  .toggle {
-    width: 100%;
-    left: 0;
-    background: transparent;
-  }
-  
-  .card.active .toggle { 
-    transform: none; 
+  /* Adjust Input sizes for mobile */
+  .input-group {
+    margin: 15px 0;
   }
 
-  .toggle-panel {
-    position: relative; /* Stack them */
-    width: 100%;
-    transform: none !important;
-    display: none;
+  .proj-button {
+    width: 100%; /* Full width button for easier tapping */
+    font-size: 16px;
+    padding: 15px 0;
   }
 
-  /* Logic to show the correct toggle button */
-  .toggle-right { 
-    display: flex; /* Shown by default */
-  }
-  .card.active .toggle-right { 
-    display: none; 
-  }
-  
-  .card.active .toggle-left { 
-    display: flex; 
-  }
-
-  .toggle-title {
-    font-size: 18px;
-    margin-bottom: 15px;
-  }
-
-  .ghost {
-    width: 80%;
-    padding: 10px;
+  /* Success Popup adjustments */
+  .success-popup {
+    border-radius: 25px;
   }
 }
