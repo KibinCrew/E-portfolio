@@ -1,7 +1,12 @@
+
+/* ==========================================
+   PROJECTS SECTION
+========================================== */
+
 .proj-section {
     background: #0e0e0e;
     padding-bottom: 120px;
-    overflow: hidden; 
+    overflow: hidden;
     position: relative;
 }
 
@@ -11,7 +16,7 @@
     font-size: 5.5vw;
     letter-spacing: 5px;
     text-align: left;
-    padding-top: 150px; 
+    padding-top: 150px;
     padding-left: 10%;
     margin: 0 0 130px 0;
     position: relative;
@@ -26,8 +31,8 @@
     -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5);
 }
 
-
 /* GHOST TEXT */
+
 .proj-head::before {
     content: "PROJECTS";
     position: absolute;
@@ -42,19 +47,25 @@
 }
 
 /* SMALL TEXT */
+
 .proj-head::after {
     content: "02 // PROJECTS";
     display: block;
     position: absolute;
-    top: 110px; 
+    top: 110px;
     left: 10.5%;
     font-size: 12px;
     letter-spacing: 4px;
-    color: #555; 
+    color: #555;
     font-weight: 400;
 }
 
-.card{
+
+/* ==========================================
+   CARD CONTAINER
+========================================== */
+
+.card {
     margin-top: 100px !important;
     width: 800px;
     height: 590px;
@@ -63,12 +74,12 @@
     transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.card:hover{
+.card:hover {
     transform: translateY(-10px);
     transition: ease 0.9s;
 }
 
-.proj-title{
+.proj-title {
     font-family: 'Saira Condensed', sans-serif;
     font-weight: 900;
     font-size: 4em;
@@ -77,7 +88,12 @@
     letter-spacing: 8px;
 }
 
-.card-inner{
+
+/* ==========================================
+   CARD FLIP ANIMATION
+========================================== */
+
+.card-inner {
     position: relative;
     width: 100%;
     height: 100%;
@@ -86,12 +102,12 @@
     transform-style: preserve-3d;
 }
 
-/* CARD FLIP ANIMATION  */
-.card:hover .card-inner{
+.card:hover .card-inner {
     transform: rotateY(180deg);
 }
 
-.card-front, .card-back{
+.card-front,
+.card-back {
     position: absolute;
     width: 100%;
     height: 100%;
@@ -99,37 +115,92 @@
     flex-direction: column;
     justify-content: center;
     backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 50px;
-    box-shadow: 0 25px 50px rgba(27, 27, 27, 0.5), 
-    inset 0 -4px 8px rgba(255, 255, 255, 0.1);
+
+    box-shadow:
+        0 25px 50px rgba(27, 27, 27, 0.5),
+        inset 0 -4px 8px rgba(255, 255, 255, 0.1);
 }
 
-/* FRONT CARD STYLES */
+
+/* ==========================================
+   FRONT CARD COLORS
+========================================== */
+
+/* LA HERMOSA */
+
 .card-front#project-one {
     background: #F8F4F8;
     color: #6F0E35;
 }
+
+/* LIBRARY MINDSET */
 
 .card-front#project-two {
     background: #E6DEBC;
     color: #106484;
 }
 
+/* CAMPO NOBLE */
+
 .card-front#project-three {
     background: #AE2024;
     color: #fff;
 }
+
+/* TRASH TRACK */
 
 .card-front#project-four {
     background: #81BE00;
     color: #fff;
 }
 
+
+/* ==========================================
+   MT. PINATUBO FRONT CARD
+========================================== */
+
 .card-front#project-five {
-    background: #eeeeee;
-    color: #0e0e0e;
+    background: linear-gradient(
+        145deg,
+        #1B354A 0%,
+        #102536 50%,
+        #0A1724 100%
+    );
+
+    color: #D5A822;
+
+    /* REMOVED GOLD BORDER */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.5),
+        inset 0 -4px 12px rgba(255, 255, 255, 0.05);
 }
+
+.pinatubo-front .proj-title {
+    font-size: clamp(2.7rem, 5vw, 4rem);
+    letter-spacing: 5px;
+    padding: 0 25px;
+    line-height: 1.1;
+}
+
+.pinatubo-front .type {
+    color: #E5EAF0;
+    letter-spacing: 3px;
+}
+
+.pinatubo-front .made {
+    color: #D5A822;
+}
+
+
+/* ==========================================
+   FRONT CARD TEXT
+========================================== */
 
 .type {
     font-family: 'Poppins', sans-serif;
@@ -143,7 +214,11 @@
     font-size: 50px;
 }
 
-/*IMAGE CONTAINER*/
+
+/* ==========================================
+   TECH STACK CONTAINER
+========================================== */
+
 .tech-stack {
     display: flex;
     justify-content: center;
@@ -152,107 +227,215 @@
     margin: 15px auto;
 }
 
-/* FRONT CARD IMAGES STYLES */
+
+/* ==========================================
+   TECH STACK ICONS
+========================================== */
+
 .angular {
-    height: 95px; 
+    height: 95px;
     width: 95px;
 }
 
 .html {
-    height: 70px; 
+    height: 70px;
     width: 70px;
 }
 
 .css {
-    height: 95px; 
+    height: 95px;
     width: 95px;
 }
 
-.figma{
+.figma {
     height: 80px;
 }
 
-.wordpress{
+.wordpress {
     height: 100px;
 }
-/* CARD BACK STYLES */
-.card-back{
-    background: rgba(255, 255, 255, 0.03);
+
+
+/* ==========================================
+   BACK CARD STYLES
+   SAME DESIGN FOR ALL PROJECTS
+========================================== */
+
+.card-back {
+    background: #161616;
     transform: rotateY(180deg);
+
     border: 1px solid rgba(255, 255, 255, 0.05);
-    box-shadow: 0 35px 50px rgba(255, 255, 255, 0.05), 
-    inset 0 -6px 10px rgba(255, 255, 255, 0.2);
+
+    box-shadow:
+        0 35px 50px rgba(255, 255, 255, 0.05),
+        inset 0 -6px 10px rgba(255, 255, 255, 0.2);
+
     overflow: hidden;
     justify-content: flex-start;
 }
 
-/* PROJECT IMAGES STYLES */
-.proj-img{
-  width: 100%;
-  height: 50%;
-  margin-bottom: 10px;
-  object-fit: cover;
-  opacity: 0.9;
+
+/* ==========================================
+   PROJECT IMAGES
+========================================== */
+
+.proj-img {
+    width: 100%;
+    height: 50%;
+    margin-bottom: 10px;
+    object-fit: cover;
+    opacity: 0.9;
 }
 
-.proj-title-back{
+
+/* ==========================================
+   BACKGROUND TITLE
+========================================== */
+
+.proj-title-back {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+
     font-family: 'Saira Condensed', sans-serif;
     font-size: 45vw;
     font-weight: 900;
+
     color: rgba(255, 255, 255, 0.02);
     z-index: 1;
     pointer-events: none;
     letter-spacing: -20px;
 }
 
-.proj-desc{
+
+/* ==========================================
+   SHARED PROJECT DESCRIPTION
+========================================== */
+
+.proj-desc {
     font-family: 'Poppins', sans-serif;
     font-size: 18px;
     margin: 20px 80px;
-    color: #555;
+    color: #555555;
 }
 
-.proj-button{
+
+/* ==========================================
+   SHARED PROJECT BUTTON
+========================================== */
+
+.proj-button {
     display: inline-block;
     padding: 12px 0;
     width: 40%;
     text-align: center;
+
     border: 1px solid rgba(247, 246, 246, 0.1);
     color: #fff;
     text-decoration: none;
+
     font-family: 'Saira Condensed', sans-serif;
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 2px;
+
     transition: all 0.4s ease;
     border-radius: 50px;
     background: rgba(255, 255, 255, 0.03);
     margin: 20px auto;
 }
 
-.proj-button:hover{
+.proj-button:hover {
     background: #fff;
     color: #000;
     border-color: #fff;
 }
 
-/* SHARED SLIDER BOX STYLES */
+
+/* ==========================================
+   MT. PINATUBO BACK CARD
+   SAME COLORS AS OTHER BACK CARDS
+========================================== */
+
+.card-back.pinatubo-back {
+    background: #161616;
+
+    /* REMOVED GOLD BORDER */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+
+    box-shadow:
+        0 35px 50px rgba(255, 255, 255, 0.05),
+        inset 0 -6px 10px rgba(255, 255, 255, 0.2);
+}
+
+/* REMOVE GOLD IMAGE DIVIDER */
+
+.pinatubo-back .proj-img {
+    border-bottom: none;
+}
+
+/* KEEP DESCRIPTION INSIDE THE CARD */
+
+.pinatubo-back .proj-desc {
+    color: #555555;
+    font-size: 16px;
+    line-height: 1.45;
+    margin: 10px 60px;
+}
+
+/* SAME BUTTON DESIGN */
+
+.pinatubo-back .proj-button {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(247, 246, 246, 0.1);
+    color: #fff;
+    margin: 12px auto;
+}
+
+.pinatubo-back .proj-button:hover {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+}
+
+
+/* ==========================================
+   SHARED ROLE SLIDER
+========================================== */
+
 .role-slide {
     width: 250px;
     overflow: hidden;
     white-space: nowrap;
     margin: 15px auto;
     display: flex;
-    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 15%,
+        black 85%,
+        transparent
+    );
+
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 15%,
+        black 85%,
+        transparent
+    );
 }
 
-/* LA HERMOSA TEXT */
-.role, .role-indicator {
+
+/* ==========================================
+   LA HERMOSA ROLE TEXT
+========================================== */
+
+.role,
+.role-indicator {
     font-family: 'Poppins', sans-serif;
     font-weight: 400;
     font-size: 25px;
@@ -261,8 +444,9 @@
     text-align: center;
     letter-spacing: 2px;
     color: #fff;
-    /* This animation is 13s */
-    animation: slideSide 13s cubic-bezier(0.83, 0, 0.17, 1) infinite;
+
+    animation: slideSide 13s
+        cubic-bezier(0.83, 0, 0.17, 1) infinite;
 }
 
 .role-indicator {
@@ -271,8 +455,13 @@
     font-weight: 700;
 }
 
-/* LIBRARY MINDSET ITEMS TEXT*/
-.role2, .role-indicator2 {
+
+/* ==========================================
+   LIBRARY MINDSET ROLE TEXT
+========================================== */
+
+.role2,
+.role-indicator2 {
     font-family: 'Poppins', sans-serif;
     font-weight: 400;
     font-size: 25px;
@@ -281,8 +470,9 @@
     text-align: center;
     letter-spacing: 2px;
     color: #fff;
-    /* This animation is 8s */
-    animation: slideSide2 8s cubic-bezier(0.83, 0, 0.17, 1) infinite;
+
+    animation: slideSide2 8s
+        cubic-bezier(0.83, 0, 0.17, 1) infinite;
 }
 
 .role-indicator2 {
@@ -291,8 +481,13 @@
     font-weight: 700;
 }
 
-/* CAMPO NOBLE TEXT*/
-.role3, .role-indicator3 {
+
+/* ==========================================
+   CAMPO NOBLE AND TRASH TRACK ROLES
+========================================== */
+
+.role3,
+.role-indicator3 {
     font-family: 'Poppins', sans-serif;
     font-weight: 400;
     font-size: 25px;
@@ -301,7 +496,9 @@
     text-align: center;
     letter-spacing: 2px;
     color: #fff;
-    animation: slideSide3 12s cubic-bezier(0.83, 0, 0.17, 1) infinite;
+
+    animation: slideSide3 12s
+        cubic-bezier(0.83, 0, 0.17, 1) infinite;
 }
 
 .role-indicator3 {
@@ -310,39 +507,192 @@
     font-weight: 700;
 }
 
-/* ANIMATIONS */
-@keyframes slideSide {
-    0%, 15% { transform: translateX(0); }
-    20%, 35% { transform: translateX(-250px); }
-    40%, 55% { transform: translateX(-500px); }
-    60%, 75% { transform: translateX(-750px); }
-    80%, 95% { transform: translateX(-1000px); }
-    100% { transform: translateX(-1250px); }
+
+/* ==========================================
+   MT. PINATUBO ROLE SLIDER FIX
+========================================== */
+
+/* WIDER SLIDER CONTAINER */
+
+.pinatubo-role-slide {
+    width: min(420px, 90%);
+
+    height: 70px;
+    min-height: 70px;
+    flex: 0 0 70px;
+
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    margin: 8px auto 10px;
+
+    overflow: hidden;
+    white-space: nowrap;
+
+    /* REMOVE FADING AT BOTH ENDS */
+    mask-image: none;
+    -webkit-mask-image: none;
 }
+
+/* ROLE TEXT - FULL WIDTH */
+
+.pinatubo-role-slide > .pinatubo-role,
+.pinatubo-role-slide > .pinatubo-role-indicator {
+    box-sizing: border-box;
+
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 12px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 23px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+
+    text-align: center;
+    white-space: nowrap;
+    color: #fff;
+
+    /* SLIDE USING ELEMENT WIDTH */
+    animation: pinatuboSlideFixed 12s
+        cubic-bezier(0.83, 0, 0.17, 1) infinite;
+}
+
+/* ROLES INDICATOR */
+
+.pinatubo-role-slide > .pinatubo-role-indicator {
+    font-family: 'Saira Condensed', sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+
+/* ==========================================
+   ROLE ANIMATIONS
+========================================== */
+
+/* LA HERMOSA */
+
+@keyframes slideSide {
+    0%, 15% {
+        transform: translateX(0);
+    }
+
+    20%, 35% {
+        transform: translateX(-250px);
+    }
+
+    40%, 55% {
+        transform: translateX(-500px);
+    }
+
+    60%, 75% {
+        transform: translateX(-750px);
+    }
+
+    80%, 95% {
+        transform: translateX(-1000px);
+    }
+
+    100% {
+        transform: translateX(-1250px);
+    }
+}
+
+
+/* LIBRARY MINDSET */
 
 @keyframes slideSide2 {
-    0%, 30% { transform: translateX(0); }
-    35%, 85% { transform: translateX(-250px); }
-    90%, 100% { transform: translateX(-500px); }
+    0%, 30% {
+        transform: translateX(0);
+    }
+
+    35%, 85% {
+        transform: translateX(-250px);
+    }
+
+    90%, 100% {
+        transform: translateX(-500px);
+    }
 }
+
+
+/* CAMPO NOBLE / TRASH TRACK */
 
 @keyframes slideSide3 {
-    0%, 20% { transform: translateX(0); }
-    25%, 45% { transform: translateX(-250px); }
-    50%, 70% { transform: translateX(-500px); }
-    75%, 95% { transform: translateX(-750px); }
-    100% { transform: translateX(-1000px); }
+    0%, 20% {
+        transform: translateX(0);
+    }
+
+    25%, 45% {
+        transform: translateX(-250px);
+    }
+
+    50%, 70% {
+        transform: translateX(-500px);
+    }
+
+    75%, 95% {
+        transform: translateX(-750px);
+    }
+
+    100% {
+        transform: translateX(-1000px);
+    }
 }
 
-/* RESPONSIVENESS | MOBILE & TABLET */
-/* TABLET VIEW */
+
+/* ==========================================
+   MT. PINATUBO ROLE ANIMATION
+   ROLES -> AVP -> STORIES -> ROLES
+========================================== */
+
+@keyframes pinatuboSlideFixed {
+
+    /* ROLES */
+    0%, 20% {
+        transform: translateX(0);
+    }
+
+    /* AVP PAGE */
+    25%, 45% {
+        transform: translateX(-100%);
+    }
+
+    /* PINATUBO STORIES */
+    50%, 70% {
+        transform: translateX(-200%);
+    }
+
+    /* ROLES AGAIN */
+    75%, 100% {
+        transform: translateX(-300%);
+    }
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
+
 @media screen and (max-width: 1024px) {
+
     .card {
         width: 90%;
         max-width: 700px;
         height: 550px;
     }
-    
+
     .proj-head {
         font-size: 8vw;
         padding-top: 100px;
@@ -353,10 +703,37 @@
         margin: 15px 40px;
         font-size: 16px;
     }
+
+    /* PINATUBO SLIDER */
+
+    .pinatubo-role-slide {
+        width: min(400px, 90%);
+        height: 65px;
+        min-height: 65px;
+        flex-basis: 65px;
+    }
+
+    .pinatubo-role-slide > .pinatubo-role {
+        font-size: 21px;
+    }
+
+    .pinatubo-role-slide > .pinatubo-role-indicator {
+        font-size: 36px;
+    }
+
+    .pinatubo-back .proj-desc {
+        margin: 8px 40px;
+        font-size: 15px;
+    }
 }
 
-/* MOBILE VIEW */
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
 @media screen and (max-width: 768px) {
+
     .proj-head {
         font-size: 10vw;
         padding-left: 5%;
@@ -407,13 +784,25 @@
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
     }
-    
-    .role, .role-indicator, .role2, .role-indicator2, .role3, .role-indicator3 {
+
+
+    /* ======================================
+       GENERAL MOBILE ROLE TEXT
+    ====================================== */
+
+    .role,
+    .role-indicator,
+    .role2,
+    .role-indicator2,
+    .role3,
+    .role-indicator3 {
         font-size: 18px;
         min-width: 200px;
     }
-    
-    .role-indicator, .role-indicator2, .role-indicator3 {
+
+    .role-indicator,
+    .role-indicator2,
+    .role-indicator3 {
         font-size: 28px;
     }
 
@@ -421,18 +810,201 @@
         width: 200px;
     }
 
+
+    /* ======================================
+       LA HERMOSA MOBILE ANIMATION
+    ====================================== */
+
     @keyframes slideSide {
-        0%, 15% { transform: translateX(0); }
-        20%, 35% { transform: translateX(-200px); }
-        40%, 55% { transform: translateX(-400px); }
-        60%, 75% { transform: translateX(-600px); }
-        80%, 95% { transform: translateX(-800px); }
-        100% { transform: translateX(-1000px); }
+        0%, 15% {
+            transform: translateX(0);
+        }
+
+        20%, 35% {
+            transform: translateX(-200px);
+        }
+
+        40%, 55% {
+            transform: translateX(-400px);
+        }
+
+        60%, 75% {
+            transform: translateX(-600px);
+        }
+
+        80%, 95% {
+            transform: translateX(-800px);
+        }
+
+        100% {
+            transform: translateX(-1000px);
+        }
+    }
+
+
+    /* ======================================
+       LIBRARY MINDSET MOBILE ANIMATION
+    ====================================== */
+
+    @keyframes slideSide2 {
+        0%, 30% {
+            transform: translateX(0);
+        }
+
+        35%, 85% {
+            transform: translateX(-200px);
+        }
+
+        90%, 100% {
+            transform: translateX(-400px);
+        }
+    }
+
+
+    /* ======================================
+       CAMPO NOBLE / TRASH TRACK MOBILE
+    ====================================== */
+
+    @keyframes slideSide3 {
+        0%, 20% {
+            transform: translateX(0);
+        }
+
+        25%, 45% {
+            transform: translateX(-200px);
+        }
+
+        50%, 70% {
+            transform: translateX(-400px);
+        }
+
+        75%, 95% {
+            transform: translateX(-600px);
+        }
+
+        100% {
+            transform: translateX(-800px);
+        }
+    }
+
+
+    /* ======================================
+       MT. PINATUBO MOBILE FRONT
+    ====================================== */
+
+    .pinatubo-front .proj-title {
+        font-size: 2.5rem;
+        letter-spacing: 3px;
+        padding: 0 18px;
+    }
+
+    .pinatubo-front .type {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+
+    /* ======================================
+       MT. PINATUBO MOBILE BACK
+    ====================================== */
+
+    .pinatubo-back .proj-img {
+        height: 45%;
+    }
+
+    .pinatubo-back .proj-desc {
+        font-size: 13px;
+        line-height: 1.5;
+        margin: 8px 25px;
+    }
+
+    .pinatubo-back .proj-button {
+        width: 70%;
+        padding: 10px 0;
+        margin: 12px auto;
+    }
+
+
+    /* ======================================
+       MT. PINATUBO MOBILE ROLE SLIDER
+    ====================================== */
+
+    .pinatubo-role-slide {
+        width: 90%;
+
+        height: 58px;
+        min-height: 58px;
+        flex-basis: 58px;
+
+        margin: 6px auto 8px;
+
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+
+    .pinatubo-role-slide > .pinatubo-role,
+    .pinatubo-role-slide > .pinatubo-role-indicator {
+        flex: 0 0 100%;
+        width: 100%;
+        min-width: 0;
+
+        padding: 0 8px;
+        letter-spacing: 0.3px;
+        line-height: 1.3;
+
+        animation: pinatuboSlideFixed 12s
+            cubic-bezier(0.83, 0, 0.17, 1) infinite;
+    }
+
+    .pinatubo-role-slide > .pinatubo-role {
+        font-size: 18px;
+    }
+
+    .pinatubo-role-slide > .pinatubo-role-indicator {
+        font-size: 30px;
     }
 }
 
-/* SCROLLING ANIMATIONS */
-/* --- ON-SCROLL ANIMATION STATES --- */
+
+/* ==========================================
+   SMALL MOBILE SCREENS
+========================================== */
+
+@media screen and (max-width: 400px) {
+
+    .pinatubo-role-slide {
+        width: 94%;
+        height: 54px;
+        min-height: 54px;
+        flex-basis: 54px;
+    }
+
+    .pinatubo-role-slide > .pinatubo-role {
+        font-size: 15px;
+        letter-spacing: 0;
+        padding: 0 5px;
+    }
+
+    .pinatubo-role-slide > .pinatubo-role-indicator {
+        font-size: 27px;
+    }
+
+    .pinatubo-back .proj-desc {
+        font-size: 12px;
+        margin: 6px 18px;
+        line-height: 1.45;
+    }
+
+    .pinatubo-back .proj-img {
+        height: 43%;
+    }
+}
+
+
+/* ==========================================
+   SCROLL REVEAL ANIMATIONS
+========================================== */
+
 .reveal {
     opacity: 0;
     transform: translateY(60px);
@@ -451,5 +1023,10 @@
     transform: translateY(0) scale(1);
 }
 
-.card:nth-child(2) { transition-delay: 0.1s; }
-.card:nth-child(3) { transition-delay: 0.2s; }
+.card:nth-child(2) {
+    transition-delay: 0.1s;
+}
+
+.card:nth-child(3) {
+    transition-delay: 0.2s;
+}
